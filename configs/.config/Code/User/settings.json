@@ -335,9 +335,6 @@
   },
   "workbench.editor.showTabIndex": true,
   "workbench.editor.useModal": "some",
-  "workbench.editorAssociations": {
-    "*.md": "vscode.markdown.preview.editor"
-  },
   "workbench.experimental.modernUI": true,
   "workbench.iconTheme": "vscode-icons",
   "workbench.startupEditor": "none",
@@ -352,7 +349,6 @@
     "**/.forgejo/workflows/*.yaml"
   ],
   "settingsSync.ignoredSettings": [
-    "deno.path",
     "oxc.path.node",
     "oxc.path.oxfmt",
     "oxc.path.oxlint",
