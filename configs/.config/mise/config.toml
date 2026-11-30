@@ -1,5 +1,8 @@
 #:schema https://mise.jdx.dev/schema/mise.json
 
+[settings]
+npm.package_manager = "pnpm"
+
 [tools]
 # Programming Languages
 # bun = "latest"
@@ -13,8 +16,15 @@ gleam = "latest"
 lua-language-server = "latest"
 tombi = "latest"
 
+"npm:typescript" = "latest"
+"npm:typescript-language-server" = "latest"
+"npm:vscode-json-languageserver" = "latest"
+
 # Programming Language Formatters
 shfmt = "latest"
+
+"npm:oxfmt" = "latest"
+"npm:oxlint" = "latest"
 
 # Package managers
 pnpm = "latest"
@@ -45,6 +55,12 @@ yazi = "latest"
 yq = "latest"
 zoxide = "latest"
 
+"npm:portless" = "latest"
+"npm:skills" = "latest"
+
 # Agentic Tools
 claude = { version = "latest", auto_update = true, minimum_release_age = "0" }
 codex = { version = "latest", auto_update = true, minimum_release_age = "0" }
+
+# Miscellaneous
+"npm:@anthropic-ai/sandbox-runtime" = "latest"
