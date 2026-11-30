@@ -1,4 +1,7 @@
 theme = "nord"
+# [theme]
+# dark = "nord"
+# light = "nord-light"
 
 [editor]
 color-modes = true
