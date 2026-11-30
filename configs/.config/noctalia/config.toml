@@ -52,9 +52,9 @@ radius = 8
 radius_top_left = 0
 radius_top_right = 0
 
-start = ["workspaces", "active_window"]
-center = ["clock", "notes"]
-end = ["group:g1", "group:g2", "group:g3", "group:g4"]
+start = ["workspaces", "group:g4"]
+center = ["active_window"]
+end = ["group:g1", "group:g2", "group:g3", "spacer_1", "clock"]
 
 [[bar.default.capsule_group]]
 accordion = false
@@ -97,6 +97,9 @@ opacity = 1.0
 padding = 6.0
 radius = 10.0
 
+[widget.spacer_1]
+type = "spacer"
+
 [widget.battery]
 hide_when_full = false
 show_label = false
@@ -118,7 +121,7 @@ show_label = false
 
 [widget.clock]
 tooltip_format = "{:%Y-%m-%d}"
-format = "{:%-I:%M %p}"
+format = "{:%Y-%m-%d %-I:%M %p}"
 
 [widget.lock_keys]
 display = "full"
