@@ -23,7 +23,7 @@
     "group_by": "none",
     "tree_view": true
   },
-  "helix_mode": true,
+  "helix_mode": false,
   "icon_theme": "Material Icon Theme",
   "outline_panel": {
     "dock": "right"
