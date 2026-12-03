@@ -96,3 +96,13 @@ alias hrsl='herdr session list'
 alias hrsa='herdr session attach'
 alias hrss='herdr session stop'
 alias hrsd='herdr session delete'
+
+# Utilities
+# yazi - shell wrapper (https://yazi-rs.github.io/docs/quick-start/)
+function y() {
+	local tmp cwd; tmp="$(mktemp -t "yazi-cwd.XXXXXX")"
+	command yazi "$@" --cwd-file="$tmp"
+	IFS= read -r -d '' cwd < "$tmp"
+	[ "$cwd" != "$PWD" ] && [ -d "$cwd" ] && builtin cd -- "$cwd" || builtin true
+	command rm -f -- "$tmp"
+}

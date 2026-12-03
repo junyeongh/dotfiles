@@ -128,3 +128,15 @@ if (Get-Command pnpm -ErrorAction SilentlyContinue) {
         pnpm update --global --latest @args
     }
 }
+
+# Utilities
+# yazi - shell wrapper (https://yazi-rs.github.io/docs/quick-start/)
+function y {
+	$tmp = (New-TemporaryFile).FullName
+	yazi.exe @args --cwd-file="$tmp"
+	$cwd = Get-Content -Path $tmp -Encoding UTF8
+	if ($cwd -and $cwd -ne $PWD.Path -and (Test-Path -LiteralPath $cwd -PathType Container)) {
+		Set-Location -LiteralPath (Resolve-Path -LiteralPath $cwd).Path
+	}
+	Remove-Item -Path $tmp
+}
