@@ -81,7 +81,7 @@ alias zj='zellij'
 
 # Update
 alias cargo-up="cargo install $(cargo install --list | awk '/:$/ { print $1; }')"
-alias mise-up='mise upgrade && mise prune --yes'
+alias mise-up='mise upgrade --minimum-release-age=0 && mise prune --yes'
 alias pnpm-up='pnpm update --global --latest'
 
 # nix related
