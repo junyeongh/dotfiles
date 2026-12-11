@@ -80,6 +80,8 @@ desktop.ini
 # ------------------------------
 # Miscellaneous
 # ------------------------------
+worktree/
+worktrees/
 .worktree/
 .worktrees/
 *.local*
