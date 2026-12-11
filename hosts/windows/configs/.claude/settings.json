@@ -5,33 +5,19 @@
     "sessionUrl": false
   },
   "model": "opus",
-  "hooks": {
-    "SessionStart": [
-      {
-        "matcher": "^(startup|resume|clear|compact|fork)$",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$USERPROFILE/.claude/hooks/herdr-agent-state.ps1\" session",
-            "timeout": 10
-          }
-        ]
-      }
-    ]
-  },
+  "hooks": {},
   "statusLine": {
     "type": "command",
     "command": "\"$PROGRAMFILES/Git/bin/bash.exe\" \"$USERPROFILE/.claude/statusline.sh\"",
     "padding": 0
   },
   "enabledPlugins": {
-    "codex@openai-codex": true,
-    "context7@claude-plugins-official": true,
-    "serena@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true,
-    "delta@zed-industries": true,
     "cc-plugin-you-should-know@builtin": true,
-    "cowork-plugin-management@synced": false
+    "codex@openai-codex": true,
+    "context7@claude-plugins-official": false,
+    "cowork-plugin-management@synced": false,
+    "delta@zed-industries": true,
+    "serena@claude-plugins-official": false
   },
   "extraKnownMarketplaces": {
     "openai-codex": {
