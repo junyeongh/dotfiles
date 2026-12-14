@@ -61,6 +61,22 @@ A-k = [
   "move_line_up",
   "paste_before",
 ]
+# duplicate line down
+A-J = [
+  "save_selection",
+  "extend_to_line_bounds",
+  "yank",
+  "paste_before",
+  "jump_backward",
+]
+# duplicate line up
+A-K = [
+  "save_selection",
+  "extend_to_line_bounds",
+  "yank",
+  "paste_after",
+  "jump_backward",
+]
 "$" = "goto_line_end"
 0 = "goto_line_start"
 
