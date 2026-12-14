@@ -37,12 +37,12 @@ fi
 eval "$(mise activate zsh)"
 # enable tools - installed using mise
 eval "$(direnv hook zsh)"
+eval "$(fzf --zsh)"
 eval "$(herdr completion zsh)"
 eval "$(oh-my-posh init zsh --config ~/.config/oh-my-posh/negligible_edit.toml)"
 eval "$(zoxide init zsh)"
 # worktrunk
-# eval "$(command git-wt config shell init zsh)"
-# eval "$(command wt config shell init zsh)"
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi
 
 ####################################################################################################
 # Git commit signing goes through op-ssh-sign, which talks to the 1Password GUI

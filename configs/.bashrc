@@ -130,9 +130,9 @@ eval "$(tailscale completion bash)"
 eval "$(mise activate bash)"
 # enable tools - installed using mise
 eval "$(direnv hook bash)"
+eval "$(fzf --bash)"
 eval "$(herdr completion bash)"
 eval "$(oh-my-posh init bash --config ~/.config/oh-my-posh/negligible_edit.toml)"
 eval "$(zoxide init bash)"
 # worktrunk
-# eval "$(command git-wt config shell init bash)"
-# eval "$(command wt config shell init bash)"
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init bash)"; fi
