@@ -1,0 +1,5 @@
+{
+  "place": "none",
+  "title": "Lazygit",
+  "palette": [{ "title": "Lazygit (floating)", "command": "mod.open", "args": { "name": "lazygit-float" }, "words": "git" }]
+}
