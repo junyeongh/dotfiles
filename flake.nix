@@ -2,18 +2,14 @@
   description = "Home Manager configuration of yeong";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
-    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixpkgs-unstable";
 
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs-unstable";
 
-    solaar.url = "https://flakehub.com/f/Svenum/Solaar-Flake/*.tar.gz";
-    solaar.inputs.nixpkgs.follows = "nixpkgs-unstable";
-
-    # hyprland.url = "github:hyprwm/Hyprland";
-    # hyprland-plugins.url = "github:hyprwm/hyprland-plugins";
-    # hyprland-plugins.inputs.hyprland.follows = "hyprland";
+    # openlogi.url = "github:AprilNEA/OpenLogi";
+    # openlogi.inputs.nixpkgs.follows = "nixpkgs-unstable";
   };
 
   outputs =

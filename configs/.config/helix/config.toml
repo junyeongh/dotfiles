@@ -1,4 +1,7 @@
-theme = "nord"
+theme = "nord_light"
+# [theme]
+# dark = "nord"
+# light = "nord_light"
 
 [editor]
 color-modes = true
@@ -48,7 +51,7 @@ ignore = false # ignore .ignore files
 # maps ctrl-s to the typable command :w which is an alias for :write (save file)
 C-s = ":w"
 # maps ctrl-o to opening of the helix config file
-C-o = ":open ~/.config/helix/config.toml"
+C-o = ":config-open"
 # move line down
 A-j = ["extend_to_line_bounds", "delete_selection", "paste_after"]
 # move line up
@@ -58,17 +61,33 @@ A-k = [
   "move_line_up",
   "paste_before",
 ]
+# duplicate line down
+A-J = [
+  "save_selection",
+  "extend_to_line_bounds",
+  "yank",
+  "paste_before",
+  "jump_backward",
+]
+# duplicate line up
+A-K = [
+  "save_selection",
+  "extend_to_line_bounds",
+  "yank",
+  "paste_after",
+  "jump_backward",
+]
 "$" = "goto_line_end"
 0 = "goto_line_start"
 
 G = "goto_file_end"
 # https://gist.github.com/Schr3da/4767e436f2cc47c5d23fc05745fd6d03
 C-e = [
-  ':sh rm -f /tmp/unique-file',
-  ':insert-output yazi %{buffer_name} --chooser-file=/tmp/unique-file',
+  ":sh rm -f /tmp/unique-file",
+  ":insert-output yazi %{buffer_name} --chooser-file=/tmp/unique-file > /dev/tty",
   ':insert-output echo "\x1b[?1049h\x1b[?2004h" > /dev/tty',
-  ':open %sh{cat /tmp/unique-file}',
-  ':redraw',
+  ":open %sh{cat /tmp/unique-file}",
+  ":redraw",
 ]
 # https://github.com/helix-editor/helix/discussions/12045
 C-g = [
@@ -79,3 +98,12 @@ C-g = [
   ":redraw",
   ":reload-all",
 ]
+
+[keys.normal.space]
+# Buffer related key remaps
+b = { a = ":buffer-close-all", b = "buffer_picker", o = ":buffer-close-others", x = ":buffer-close ", n = ":buffer-next", p = ":buffer-previous" }
+q = ":quit"
+
+# https://github.com/helix-editor/helix/pull/3958
+# [keys.normal.space.b]
+# label = "buffer"

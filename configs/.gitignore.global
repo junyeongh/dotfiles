@@ -80,9 +80,14 @@ desktop.ini
 # ------------------------------
 # Miscellaneous
 # ------------------------------
+worktree/
+worktrees/
+.worktree/
 .worktrees/
 *.local*
 *.local.*
 !local/
 !*example
 !*example.*
+
+**/.claude/.cc-writes/

@@ -80,23 +80,14 @@
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
   services.gnome.gnome-keyring.enable = true;
-  systemd.user.services.polkit-gnome-authentication-agent-1 = {
-    description = "polkit-gnome-authentication-agent-1";
-    wantedBy    = [ "graphical-session.target" ];
-    wants       = [ "graphical-session.target" ];
-    after       = [ "graphical-session.target" ];
-    serviceConfig = {
-      Type           = "simple";
-      ExecStart      = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
-      Restart        = "on-failure";
-      RestartSec     = 1;
-      TimeoutStopSec = 10;
-    };
-  };
 
   programs.hyprland.enable = true;
-  # programs.hyprland.package = pkgs-unstable.hyprland;
+  programs.hyprland.package = pkgs-unstable.hyprland;
   programs.hyprland.withUWSM = false;
+  # NixOS 26.11 will include solaar (unstable already includes the package)
+  # programs.solaar.enable = true;
+  # programs.openlogi.enable = true;
+  # programs.openlogi.launchAtLogin = true;
 
   # Sounds
   services.pulseaudio.enable = false;
@@ -109,6 +100,9 @@
   };
   # Other services
   services.fprintd.enable = true;
+  # pam_fprintd can't tell a herdr pane attached over ssh is remote, so sudo
+  # waits on the sensor; time out quickly to fall back to the password prompt.
+  security.pam.services.sudo.rules.auth.fprintd.settings.timeout = 5;
   services.openssh.enable = true;
   services.printing.enable = true;
 
@@ -116,7 +110,6 @@
     enable = true;
     package = pkgs-unstable.tailscale;
   };
-  services.solaar.enable = true;
 
   # List packages installed in system profile.
   environment.systemPackages = with pkgs; [
@@ -127,7 +120,6 @@
     NIXOS_OZONE_WL = "1";
   };
   programs.vim.enable = true;
-  programs.vim.defaultEditor = true;
 
   # Fonts
   fonts.packages = with pkgs; [

@@ -5,8 +5,8 @@
 hl.config({
   general = {
     border_size      = 2,
-    gaps_in          = 5,
-    gaps_out         = 5,
+    gaps_in          = 4,
+    gaps_out         = 4,
 
     col              = {
       active_border   = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
@@ -40,7 +40,7 @@ hl.config({
   },
 
   decoration = {
-    rounding         = 10,
+    rounding         = 8,
     rounding_power   = 2,
 
     -- Change transparency of focused and unfocused windows
@@ -65,6 +65,17 @@ hl.config({
   animations = {
     enabled = true,
   },
+
+  group = {
+    groupbar = {
+      height = 16,
+      indicator_height = 4,
+      font_size = 12,
+      font_weight_active = "medium",
+      font_weight_inactive = "thin",
+      text_color = "#000000"
+    }
+  }
 })
 
 -- Default curves and animations, see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/

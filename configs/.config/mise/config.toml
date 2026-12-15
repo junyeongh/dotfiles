@@ -1,44 +1,67 @@
 #:schema https://mise.jdx.dev/schema/mise.json
+
+[settings]
+npm.package_manager = "pnpm"
+
 [tools]
 # Programming Languages
-bun  = "latest"
-deno = "latest"
-go   = "latest"
-zig  = "latest"
+# bun = "latest"
+# deno = "latest"
 # BEAM
-elixir = "latest"
-erlang = "latest"
-gleam  = "latest"
+# erlang = "latest"
+# elixir = "latest"
+gleam = "latest"
 
 # Programming Language Servers
 lua-language-server = "latest"
+tombi = "latest"
+
+"npm:typescript" = "latest"
+"npm:typescript-language-server" = "latest"
+"npm:vscode-json-languageserver" = "latest"
+
+# Programming Language Formatters
+shfmt = "latest"
+
+"npm:oxfmt" = "latest"
+"npm:oxlint" = "latest"
+
+# Package managers
+pnpm = "latest"
 
 # CLI Tools
-act        = "latest"
-ast-grep   = "latest"
-bat        = "latest"
-ctop       = "latest"
-delta      = "latest"
+act = "latest"
+ast-grep = "latest"
+bat = "latest"
+ctop = "latest"
+delta = "latest"
 difftastic = "latest"
-direnv     = "latest"
-eza        = "latest"
-fastfetch  = "latest"
-fzf        = "latest"
-herdr      = "latest"
-hyperfine  = "latest"
-jq         = "latest"
-just       = "latest"
+eza = "latest"
+fastfetch = "latest"
+fzf = "latest"
+github-cli = "latest"
+hunk = "latest"
+hyperfine = "latest"
+jq = "latest"
+just = "latest"
 lazydocker = "latest"
-lazygit    = "latest"
+lazygit = "latest"
 oh-my-posh = "latest"
-ripgrep    = "latest"
-rumdl      = "latest"
-typst      = "latest"
-uv         = "latest"
-yazi       = "latest"
-yq         = "latest"
-zoxide     = "latest"
+ripgrep = "latest"
+rumdl = "latest"
+typst = "latest"
+uv = "latest"
+worktrunk = "latest"
+yazi = "latest"
+yq = "latest"
+zoxide = "latest"
 
-# Text Editors
-helix  = "latest"
-neovim = "latest"
+"npm:portless" = "latest"
+"npm:skills" = "latest"
+
+# Agentic Tools
+claude = { version = "latest", auto_update = true, minimum_release_age = "0" }
+codex = { version = "latest", auto_update = true, minimum_release_age = "0" }
+
+# Miscellaneous
+"npm:@anthropic-ai/sandbox-runtime" = "latest"

@@ -1,59 +1,86 @@
 {
-  "model": "opusplan",
-  "hooks": {
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "powershell -ExecutionPolicy Bypass -File \"$USERPROFILE/.claude/hooks/claude-hook-toast.ps1\""
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "powershell -ExecutionPolicy Bypass -File \"$USERPROFILE/.claude/hooks/claude-hook-toast.ps1\""
-          }
-        ]
-      }
-    ],
-    "PermissionRequest": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "powershell -ExecutionPolicy Bypass -File \"$USERPROFILE/.claude/hooks/claude-hook-toast.ps1\""
-          }
-        ]
-      }
-    ]
+  "agentPushNotifEnabled": true,
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
   },
-  "statusLine": {
-    "type": "command",
-    "command": "powershell -ExecutionPolicy Bypass -File \"$USERPROFILE/.claude/statusline.ps1\"",
-    "padding": 0
-  },
+  "effortLevel": "high",
   "enabledPlugins": {
-    "codex@openai-codex": true,
-    "context7@claude-plugins-official": true,
-    "pyright-lsp@claude-plugins-official": true,
-    "rust-analyzer-lsp@claude-plugins-official": true,
-    "serena@claude-plugins-official": true,
-    "typescript-lsp@claude-plugins-official": true
+    "cc-plugin-you-should-know@builtin": true,
+    "codex@openai-codex": false,
+    "context7@claude-plugins-official": false,
+    "cowork-plugin-management@synced": false,
+    "delta@zed-industries": true,
+    "serena@claude-plugins-official": false
   },
   "extraKnownMarketplaces": {
     "openai-codex": {
       "source": {
-        "source": "github",
-        "repo": "openai/codex-plugin-cc"
+        "repo": "openai/codex-plugin-cc",
+        "source": "github"
       }
     }
   },
-  "effortLevel": "high",
+  "hooks": {},
+  "inputNeededNotifEnabled": true,
+  "model": "opus",
+  "modelSettings": {
+    "claude-fable-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-1": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-fable-5-2": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-haiku-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-7": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-4-8": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-opus-5": {
+      "autoCompactWindow": 1000000,
+      "effortLevel": "medium"
+    },
+    "claude-opus-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "zed-industries": {
+      "source": {
+        "repo": "zed-industries/delta-claude",
+        "source": "github"
+      }
+    }
+  },
+  "remoteControlAtStartup": false,
+  "skillOverrides": {
+    "anthropic-skills:android-widget-builder": "off",
+    "anthropic-skills:docs": "off",
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:iphone-widget-builder": "off",
+    "anthropic-skills:pdf": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:xlsx": "off"
+  },
   "skipDangerousModePermissionPrompt": true,
+  "statusLine": {
+    "command": "\"$PROGRAMFILES/Git/bin/bash.exe\" \"$USERPROFILE/.claude/statusline.sh\"",
+    "padding": 0,
+    "type": "command"
+  },
+  "theme": "auto",
+  "tui": "fullscreen",
   "voiceEnabled": true
 }

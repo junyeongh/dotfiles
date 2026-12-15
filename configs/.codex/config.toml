@@ -1,5 +1,5 @@
 personality = "pragmatic"
-model = "gpt-5.4"
+model = "gpt-5.6-terra"
 model_reasoning_effort = "xhigh"
 plan_mode_reasoning_effort = "xhigh"
 approvals_reviewer = "user"
@@ -19,6 +19,10 @@ status_line = [
   "total-output-tokens",
 ]
 notifications = true
+screen_reader_detection_done = true
+
+[tui.model_availability_nux]
+gpt-6-astra = 4
 
 [features]
 hooks = true
@@ -40,6 +44,9 @@ args = [
   "serena",
   "start-mcp-server",
 ]
+
+[mcp_servers.serena.tools.write_memory]
+approval_mode = "approve"
 
 [mcp_servers.context7]
 command = "npx"

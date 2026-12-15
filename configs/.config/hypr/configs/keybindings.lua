@@ -1,7 +1,6 @@
 ---------------------
 ---- MY PROGRAMS ----
 ---------------------
-
 -- Set programs that you use
 local terminal    = "ghostty"
 local fileManager = "nautilus"
@@ -10,22 +9,26 @@ local fileManager = "nautilus"
 ---------------------
 ---- KEYBINDINGS ----
 ---------------------
-
-
 -- https://docs.noctalia.dev/
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 -- local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 -- closeWindowBind:set_enabled(false)
-
-local mainMod = "SUPER" -- Sets "Windows" key as main modifier
+local mainMod     = "SUPER" -- Sets "Windows" key as main modifier
 
 hl.bind(mainMod .. " + SHIFT + E",
   hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 
+---------------------
 -- Windows management
+---------------------
 hl.bind(mainMod .. " + CTRL + SHIFT + C", hl.dsp.window.close())
+-- i3-like groupped(tabbed) windows
+hl.bind(mainMod .. " + T", hl.dsp.group.toggle())
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.group.lock())
+hl.bind(mainMod .. " + H", hl.dsp.group.prev())
+hl.bind(mainMod .. " + L", hl.dsp.group.next())
 -- Move focus
 hl.bind(mainMod .. " + H", hl.dsp.focus({ direction = "left" }))
 hl.bind(mainMod .. " + L", hl.dsp.focus({ direction = "right" }))
@@ -71,7 +74,13 @@ hl.bind(mainMod .. " + ALT + C", function()
     }))
   end
 end)
+
+----------------
 -- Window states
+----------------
+hl.bind(mainMod .. " + ALT + Return", hl.dsp.layout("fit active"))
+hl.bind(mainMod .. " + ALT + F", hl.dsp.layout("fit expand"))
+hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.window.fullscreen({ action = "toggle", mode = "maximized" }))
 hl.bind(mainMod .. " + SHIFT + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.layout("togglesplit")) -- dwindle only
@@ -94,10 +103,10 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + SHIFT + mouse:272", hl.dsp.window.resize(), { mouse = true })
 
 -- Move between workspaces
-hl.bind(mainMod .. " + CTRL + Left", hl.dsp.focus({ workspace = "e-1" }))
-hl.bind(mainMod .. " + CTRL + H", hl.dsp.focus({ workspace = "e-1" }))
-hl.bind(mainMod .. " + CTRL + Right", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + CTRL + L", hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(mainMod .. " + CTRL + Left", hl.dsp.focus({ workspace = "-1" }))
+hl.bind(mainMod .. " + CTRL + H", hl.dsp.focus({ workspace = "-1" }))
+hl.bind(mainMod .. " + CTRL + Right", hl.dsp.focus({ workspace = "+1" }))
+hl.bind(mainMod .. " + CTRL + L", hl.dsp.focus({ workspace = "+1" }))
 for i = 1, 10 do
   local key = i % 10 -- 10 maps to key 0
   -- Switch workspaces with mainMod + [0-9]
@@ -107,25 +116,31 @@ for i = 1, 10 do
 end
 
 -- noctalia - Core binds
-local ipc = "noctalia-shell msg "
-hl.bind(mainMod .. " + Comma", hl.dsp.exec_cmd(ipc .. "settings toggle"))
-hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(ipc .. "controlCenter toggle"))
+local ipc = "noctalia msg "
+hl.bind(mainMod .. " + Comma", hl.dsp.exec_cmd(ipc .. "panel-toggle settings"))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
 
-hl.bind(mainMod .. " + Semicolon", hl.dsp.exec_cmd(ipc .. "launcher windows"))
-hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(ipc .. "launcher toggle"))
-hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(ipc .. "launcher clipboard"))
+hl.bind(mainMod .. " + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher"))
+hl.bind(mainMod .. " + Semicolon", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher /emo"))
+hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
+hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(ipc .. "panel-toggle clipboard"))
 
-hl.bind(mainMod .. " + CTRL + SHIFT + L", hl.dsp.exec_cmd(ipc .. "lockScreen lock"))
+hl.bind(mainMod .. " + CTRL + SHIFT + L", hl.dsp.exec_cmd(ipc .. "session lock"))
 
-hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(ipc .. "volume increase"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(ipc .. "volume decrease"), { locked = true, repeating = true })
-hl.bind("XF86AudioMute", hl.dsp.exec_cmd(ipc .. "volume muteOutput"), { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd(ipc .. "volume muteInput"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(ipc .. "brightness increase"), { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ipc .. "brightness decrease"), { locked = true, repeating = true })
+hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(ipc .. "volume-up"), { locked = true, repeating = true })
+hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(ipc .. "volume-down"), { locked = true, repeating = true })
+hl.bind("XF86AudioMute", hl.dsp.exec_cmd(ipc .. "volume-mute"), { locked = true, repeating = true })
+hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd(ipc .. "mic-mute"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(ipc .. "brightness-up"), { locked = true, repeating = true })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ipc .. "brightness-down"), { locked = true, repeating = true })
 
+---------------
 -- Custom binds
+---------------
 hl.bind("CTRL + ALT + SPACE", hl.dsp.exec_cmd("1password --quick-access"))
+hl.bind("Print",
+  hl.dsp.exec_cmd('grim - | satty -f - --copy-command wl-copy -o "~/Pictures/Screenshots/%Y%m%d_%H%M%S.png"'))
+
 local function toggle_special_or_launch_fire(name)
   return function()
     hl.dispatch(hl.dsp.workspace.toggle_special(name))
