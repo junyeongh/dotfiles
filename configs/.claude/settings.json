@@ -1,19 +1,14 @@
 {
+  "agentPushNotifEnabled": true,
   "attribution": {
     "commit": "",
     "pr": "",
     "sessionUrl": false
   },
-  "model": "opus",
-  "hooks": {},
-  "statusLine": {
-    "type": "command",
-    "command": "~/.claude/statusline.sh",
-    "padding": 0
-  },
+  "effortLevel": "high",
   "enabledPlugins": {
     "cc-plugin-you-should-know@builtin": true,
-    "codex@openai-codex": true,
+    "codex@openai-codex": false,
     "context7@claude-plugins-official": false,
     "cowork-plugin-management@synced": false,
     "delta@zed-industries": true,
@@ -22,24 +17,19 @@
   "extraKnownMarketplaces": {
     "openai-codex": {
       "source": {
-        "source": "github",
-        "repo": "openai/codex-plugin-cc"
+        "repo": "openai/codex-plugin-cc",
+        "source": "github"
       }
     }
   },
-  "effortLevel": "high",
+  "hooks": {},
+  "inputNeededNotifEnabled": true,
+  "model": "opus",
   "modelSettings": {
-    "zed-industries": {
-      "source": {
-        "source": "github",
-        "repo": "zed-industries/delta-claude"
-      }
-    },
-    "claude-opus-5-5": {
-      "effortLevel": "medium",
+    "claude-fable-5": {
       "autoCompactWindow": 1000000
     },
-    "claude-sonnet-5-5": {
+    "claude-fable-5-1": {
       "autoCompactWindow": 1000000
     },
     "claude-fable-5-2": {
@@ -48,30 +38,49 @@
     "claude-haiku-5-5": {
       "autoCompactWindow": 1000000
     },
-    "claude-fable-5-1": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-sonnet-5": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-opus-5": {
-      "autoCompactWindow": 1000000
-    },
-    "claude-fable-5": {
+    "claude-opus-4-7": {
       "autoCompactWindow": 1000000
     },
     "claude-opus-4-8": {
       "autoCompactWindow": 1000000
     },
-    "claude-opus-4-7": {
+    "claude-opus-5": {
       "autoCompactWindow": 1000000
+    },
+    "claude-opus-5-5": {
+      "autoCompactWindow": 1000000,
+      "effortLevel": "medium"
+    },
+    "claude-sonnet-5": {
+      "autoCompactWindow": 1000000
+    },
+    "claude-sonnet-5-5": {
+      "autoCompactWindow": 1000000
+    },
+    "zed-industries": {
+      "source": {
+        "repo": "zed-industries/delta-claude",
+        "source": "github"
+      }
     }
   },
-  "tui": "fullscreen",
-  "skipDangerousModePermissionPrompt": true,
-  "theme": "auto",
   "remoteControlAtStartup": false,
-  "inputNeededNotifEnabled": true,
-  "agentPushNotifEnabled": true,
+  "skillOverrides": {
+    "anthropic-skills:android-widget-builder": "off",
+    "anthropic-skills:docs": "off",
+    "anthropic-skills:docx": "off",
+    "anthropic-skills:iphone-widget-builder": "off",
+    "anthropic-skills:pdf": "off",
+    "anthropic-skills:pptx": "off",
+    "anthropic-skills:xlsx": "off"
+  },
+  "skipDangerousModePermissionPrompt": true,
+  "statusLine": {
+    "command": "~/.claude/statusline.sh",
+    "padding": 0,
+    "type": "command"
+  },
+  "theme": "auto",
+  "tui": "fullscreen",
   "voiceEnabled": true
 }
