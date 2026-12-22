@@ -6,29 +6,24 @@ require("configs")
 
 -- https://wiki.hypr.land/Configuring/Basics/Autostart/
 hl.on("hyprland.start", function()
-  hl.exec_cmd(
-    "dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY HYPRLAND_INSTANCE_SIGNATURE XDG_CURRENT_DESKTOP"
-    .. " && systemctl --user stop hyprland-session.target && systemctl --user start hyprland-session.target"
-  )
   hl.exec_cmd("gnome-keyring-daemon --start --components=pkcs11,secrets")
   hl.exec_cmd("noctalia")
 
-  hl.timer(function()
-    hl.exec_cmd("kime --no-daemon")
-    hl.exec_cmd("dropbox start")
-    hl.exec_cmd("1password --silent")
-    -- hl.exec_cmd("solaar --window hide")
-    hl.exec_cmd("kanata")
-  end, { timeout = 250, type = "oneshot" })
+  hl.exec_cmd("dropbox start")
+  hl.exec_cmd("1password --silent")
+
+  -- hl.exec_cmd("kime --no-daemon")
+  hl.exec_cmd("/home/yeong/Source/junyeongh_downstream/kime/result/bin/kime --no-daemon")
+  hl.exec_cmd("kanata")
+
+  -- hl.timer(function()
+  -- hl.exec_cmd("solaar --window hide")
+  -- end, { timeout = 250, type = "oneshot" })
 
   -- KakaoTalk
   -- hl.timer(function()
   --   hl.exec_cmd("bottles-cli run -b Kakaotalk -p KakaoTalk")
   -- end, { timeout = 1000, type = "oneshot" })
-end)
-
-hl.on("hyprland.shutdown", function()
-  hl.exec_cmd("systemctl --user stop hyprland-session.target")
 end)
 
 -------------------------------
@@ -39,7 +34,7 @@ end)
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 
-hl.env("GTK_IM_MODULE", "kime")
+hl.env("GTK_IM_MODULE", "kime") -- delete or to wayland if my PR is merged
 hl.env("QT_IM_MODULE", "kime")
 hl.env("XMODIFIERS", "@im=kime")
 

@@ -16,13 +16,13 @@
 
   # Hyprland is launched without UWSM; this target is started from hyprland.lua
   # so that services bound to graphical-session.target can run
-  systemd.user.targets.hyprland-session.Unit = {
-    Description = "Hyprland compositor session";
-    Documentation = [ "man:systemd.special(7)" ];
-    BindsTo = [ "graphical-session.target" ];
-    Wants = [ "graphical-session-pre.target" ];
-    After = [ "graphical-session-pre.target" ];
-  };
+  # systemd.user.targets.hyprland-session.Unit = {
+  #   Description = "Hyprland compositor session";
+  #   Documentation = [ "man:systemd.special(7)" ];
+  #   BindsTo = [ "graphical-session.target" ];
+  #   Wants = [ "graphical-session-pre.target" ];
+  #   After = [ "graphical-session-pre.target" ];
+  # };
 
   programs.noctalia.enable = true;
   programs.zathura.enable = true;
