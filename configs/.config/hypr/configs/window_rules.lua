@@ -75,6 +75,7 @@ local function match_regex(classes)
   end
   return "^(" .. table.concat(escaped, "|") .. ")$"
 end
+
 -- Custom window rules for specific applications
 hl.window_rule({
   name = "floating apps match by class at right",
@@ -127,12 +128,13 @@ hl.window_rule({
   name = "floating apps match by initialTitle at center on occupied workspace",
   match = {
     initial_title = match_regex({
-      "kime-candidate"
+      "kime-candidate",
+      "Noctalia Settings"
     }),
     workspace = "w[1-99]s[false]"
   },
 
   float = true,
-  -- size = { "monitor_w / 3", "monitor_h * 0.8" },
-  move = { "monitor_w * 2 / 3", "monitor_h * 0.1" }
+  center = true,
+  size = { "monitor_w * 0.80", "monitor_h * 0.80" }
 })
