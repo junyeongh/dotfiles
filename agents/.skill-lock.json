@@ -4,29 +4,24 @@
   },
   "lastSelectedAgents": [
     "amp",
-    "antigravity",
-    "antigravity-cli",
     "cline",
     "codex",
     "cursor",
-    "deepagents",
+    "droid",
+    "fx",
     "gemini-cli",
     "github-copilot",
+    "goose",
+    "kilo",
     "kimi-code-cli",
     "opencode",
+    "pi",
     "warp",
-    "zed"
+    "zed",
+    "zencoder",
+    "claude-code"
   ],
-  "skills": {
-    "skill-creator": {
-      "installedAt": "2026-04-24T07:38:26.076Z",
-      "skillFolderHash": "3cf9a8db32597ba3e24b584a3d696f4e11c7d7b6",
-      "skillPath": "skills/skill-creator/SKILL.md",
-      "source": "anthropics/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/anthropics/skills.git",
-      "updatedAt": "2026-04-24T07:38:26.076Z"
-    }
-  },
+  "lastSelectedScope": "project",
+  "skills": {},
   "version": 3
 }
