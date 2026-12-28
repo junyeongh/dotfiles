@@ -3,6 +3,7 @@ vscode-json-languageserver = { command = "vscode-json-languageserver", args = [
   "--stdio",
 ] }
 rumdl = { command = "rumdl", args = ["server"] }
+oxfmt = { command = "oxfmt", args = ["--lsp"] }
 
 [[language]]
 name = "markdown"
@@ -11,4 +12,42 @@ formatter = { command = "rumdl", args = ["check", "--fix", "--stdin"] }
 
 [[language]]
 name = "json"
-language-servers = ["vscode-json-languageserver"]
+language-servers = [
+  { name = "oxfmt", only-features = ["format"] },
+  { name = "vscode-json-languageserver", except-features = ["format"] },
+]
+
+[[language]]
+name = "jsonc"
+language-servers = [
+  { name = "oxfmt", only-features = ["format"] },
+  { name = "vscode-json-languageserver", except-features = ["format"] },
+]
+
+[[language]]
+name = "javascript"
+language-servers = [
+  { name = "oxfmt", only-features = ["format"] },
+  { name = "typescript-language-server", except-features = ["format"] },
+]
+
+[[language]]
+name = "jsx"
+language-servers = [
+  { name = "oxfmt", only-features = ["format"] },
+  { name = "typescript-language-server", except-features = ["format"] },
+]
+
+[[language]]
+name = "typescript"
+language-servers = [
+  { name = "oxfmt", only-features = ["format"] },
+  { name = "typescript-language-server", except-features = ["format"] },
+]
+
+[[language]]
+name = "tsx"
+language-servers = [
+  { name = "oxfmt", only-features = ["format"] },
+  { name = "typescript-language-server", except-features = ["format"] },
+]
