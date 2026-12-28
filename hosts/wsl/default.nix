@@ -12,7 +12,7 @@ home-manager.lib.homeManagerConfiguration {
     inherit pkgs-unstable;
   };
   modules = [
-    ../../home # default home-manager config
+    ../../modules/home-manager # default home-manager config
     ./home # host-specific home-manager config
   ];
 }

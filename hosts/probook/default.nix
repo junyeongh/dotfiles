@@ -26,7 +26,7 @@ inputs.nixpkgs.lib.nixosSystem {
         }:
         {
           imports = [
-            ../../home # default home-manager config
+            ../../modules/home-manager # default home-manager config
             ./home # host-specific home-manager config
           ];
         };
