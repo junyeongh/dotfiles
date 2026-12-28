@@ -5,6 +5,13 @@
     "pr": "",
     "sessionUrl": false
   },
+  "deniedMcpServers": [
+    { "serverName": "claude.ai Claude Docs" },
+    { "serverName": "claude.ai Gmail" },
+    { "serverName": "claude.ai Google Calendar" },
+    { "serverName": "claude.ai Google Docs" },
+    { "serverName": "claude.ai Google Drive" }
+  ],
   "effortLevel": "high",
   "enabledPlugins": {
     "cc-plugin-you-should-know@builtin": true,
@@ -33,8 +40,8 @@
       {
         "hooks": [
           {
-            "type": "command",
-            "command": "~/.claude/hooks/worktree-create.sh"
+            "command": "~/.claude/hooks/worktree-create.sh",
+            "type": "command"
           }
         ]
       }
@@ -43,8 +50,8 @@
       {
         "hooks": [
           {
-            "type": "command",
-            "command": "~/.claude/hooks/worktree-remove.sh"
+            "command": "~/.claude/hooks/worktree-remove.sh",
+            "type": "command"
           }
         ]
       }
@@ -85,6 +92,7 @@
       "autoCompactWindow": 1000000
     }
   },
+  "permissions": { "defaultMode": "auto" },
   "remoteControlAtStartup": false,
   "skillOverrides": {
     "anthropic-skills:android-widget-builder": "off",
@@ -103,13 +111,5 @@
   },
   "theme": "auto",
   "tui": "fullscreen",
-  "voiceEnabled": true,
-  "permissions": { "defaultMode": "auto" },
-  "deniedMcpServers": [
-    { "serverName": "claude.ai Claude Docs" },
-    { "serverName": "claude.ai Gmail" },
-    { "serverName": "claude.ai Google Calendar" },
-    { "serverName": "claude.ai Google Docs" },
-    { "serverName": "claude.ai Google Drive" }
-  ]
+  "voiceEnabled": true
 }

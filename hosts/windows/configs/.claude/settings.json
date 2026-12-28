@@ -5,6 +5,13 @@
     "pr": "",
     "sessionUrl": false
   },
+  "deniedMcpServers": [
+    { "serverName": "claude.ai Claude Docs" },
+    { "serverName": "claude.ai Gmail" },
+    { "serverName": "claude.ai Google Calendar" },
+    { "serverName": "claude.ai Google Docs" },
+    { "serverName": "claude.ai Google Drive" }
+  ],
   "effortLevel": "high",
   "enabledPlugins": {
     "cc-plugin-you-should-know@builtin": true,
@@ -14,6 +21,7 @@
     "delta@zed-industries": true,
     "serena@claude-plugins-official": false
   },
+  "enableWorkflows": true,
   "extraKnownMarketplaces": {
     "openai-codex": {
       "source": {
@@ -22,7 +30,28 @@
       }
     }
   },
-  "hooks": {},
+  "hooks": {
+    "WorktreeCreate": [
+      {
+        "hooks": [
+          {
+            "command": "bash ~/.claude/hooks/worktree-create.sh",
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "WorktreeRemove": [
+      {
+        "hooks": [
+          {
+            "command": "bash ~/.claude/hooks/worktree-remove.sh",
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  },
   "inputNeededNotifEnabled": true,
   "model": "opus",
   "modelSettings": {
@@ -75,6 +104,7 @@
     "anthropic-skills:xlsx": "off"
   },
   "skipDangerousModePermissionPrompt": true,
+  "skipWorkflowUsageWarning": true,
   "statusLine": {
     "command": "\"$PROGRAMFILES/Git/bin/bash.exe\" \"$USERPROFILE/.claude/statusline.sh\"",
     "padding": 0,
