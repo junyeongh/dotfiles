@@ -26,6 +26,12 @@ hl.gesture({
   action = "workspace"
 })
 
+hl.gesture({
+  fingers = 4,
+  direction = "horizontal",
+  action = "scroll_move"
+})
+
 -- Example per-device config
 -- https://wiki.hypr.land/Configuring/Advanced-and-Cool/Devices/
 -- hl.device({

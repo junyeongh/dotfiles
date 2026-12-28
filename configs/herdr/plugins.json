@@ -5,8 +5,8 @@
     "version": "0.16.0",
     "min_herdr_version": "0.8.0",
     "description": "VS Code-style sidebar: file explorer + source control (with ✧ AI commit messages) in one herdr pane.",
-    "manifest_path": "/home/yeong/.config/herdr/plugins/github-installations/herdr-sidebar-7ff2582a7c8a/718641-0/checkout/plugins/herdr-sidebar/herdr-plugin.toml",
-    "plugin_root": "/home/yeong/.config/herdr/plugins/github-installations/herdr-sidebar-7ff2582a7c8a/718641-0/checkout/plugins/herdr-sidebar",
+    "manifest_path": "/home/yeong/.config/herdr/plugins/github-installations/herdr-sidebar-7ff2582a7c8a/215228-0/checkout/plugins/herdr-sidebar/herdr-plugin.toml",
+    "plugin_root": "/home/yeong/.config/herdr/plugins/github-installations/herdr-sidebar-7ff2582a7c8a/215228-0/checkout/plugins/herdr-sidebar",
     "enabled": true,
     "platforms": [
       "linux",
@@ -466,9 +466,9 @@
       "owner": "alexarthurs",
       "repo": "herdr-sidebar",
       "subdir": "plugins/herdr-sidebar",
-      "resolved_commit": "081ed133f3faa377438b51ce435fe8a87c439593",
-      "managed_path": "/home/yeong/.config/herdr/plugins/github-installations/herdr-sidebar-7ff2582a7c8a/718641-0/checkout",
-      "installed_unix_ms": 1794822788912
+      "resolved_commit": "d2fedf522079a0cca67e9aada8ab84e991ec1fcc",
+      "managed_path": "/home/yeong/.config/herdr/plugins/github-installations/herdr-sidebar-7ff2582a7c8a/215228-0/checkout",
+      "installed_unix_ms": 1796625748976
     }
   }
 ]
