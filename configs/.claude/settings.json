@@ -20,6 +20,12 @@
         "repo": "openai/codex-plugin-cc",
         "source": "github"
       }
+    },
+    "zed-industries": {
+      "source": {
+        "repo": "zed-industries/delta-claude",
+        "source": "github"
+      }
     }
   },
   "hooks": {
@@ -77,12 +83,6 @@
     },
     "claude-sonnet-5-5": {
       "autoCompactWindow": 1000000
-    },
-    "zed-industries": {
-      "source": {
-        "repo": "zed-industries/delta-claude",
-        "source": "github"
-      }
     }
   },
   "remoteControlAtStartup": false,
@@ -103,5 +103,13 @@
   },
   "theme": "auto",
   "tui": "fullscreen",
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "permissions": { "defaultMode": "auto" },
+  "deniedMcpServers": [
+    { "serverName": "claude.ai Claude Docs" },
+    { "serverName": "claude.ai Gmail" },
+    { "serverName": "claude.ai Google Calendar" },
+    { "serverName": "claude.ai Google Docs" },
+    { "serverName": "claude.ai Google Drive" }
+  ]
 }
