@@ -96,12 +96,12 @@
   "remoteControlAtStartup": false,
   "skillOverrides": {
     "anthropic-skills:android-widget-builder": "off",
-    "anthropic-skills:docs": "off",
-    "anthropic-skills:docx": "off",
+    "anthropic-skills:docs": "user-invocable-only",
+    "anthropic-skills:docx": "user-invocable-only",
     "anthropic-skills:iphone-widget-builder": "off",
-    "anthropic-skills:pdf": "off",
-    "anthropic-skills:pptx": "off",
-    "anthropic-skills:xlsx": "off"
+    "anthropic-skills:pdf": "user-invocable-only",
+    "anthropic-skills:pptx": "user-invocable-only",
+    "anthropic-skills:xlsx": "user-invocable-only"
   },
   "skipDangerousModePermissionPrompt": true,
   "statusLine": {
