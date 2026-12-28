@@ -115,6 +115,7 @@ fi
 if [ -f ~/.aliases.local ]; then
   . ~/.aliases.local
 fi
+alias sourceb='source ~/.bashrc'
 
 ####################################################################################################
 # Programming languages and runtimes

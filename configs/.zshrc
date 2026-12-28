@@ -27,6 +27,7 @@ fi
 if [ -f ~/.aliases.local ]; then
   . ~/.aliases.local
 fi
+alias sourcez='source ~/.zshrc'
 
 # enable tools
 eval "$(fnm env --use-on-cd --shell zsh)"
