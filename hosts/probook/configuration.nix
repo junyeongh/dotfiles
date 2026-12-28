@@ -123,6 +123,7 @@
 
   # Fonts
   fonts.packages = with pkgs; [
+    corefonts # Times New Roman, Arial, etc.
     nanum
     pretendard
     # Nerd Fonts
