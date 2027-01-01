@@ -5,6 +5,7 @@ packages = ["default"]
 [files]
 # target %APPDATA%
 "configs" = { target = "~\\AppData\\Roaming", type = "symbolic" }
+"configs\\yazi" = { target = "~\\AppData\\Roaming\\yazi\\config", type = "symbolic" }
 # target ~/.config
 "configs\\oh-my-posh" = { target = "~\\.config\\oh-my-posh", type = "symbolic" }
 "configs\\mise" = { target = "~\\.config\\mise", type = "symbolic" }

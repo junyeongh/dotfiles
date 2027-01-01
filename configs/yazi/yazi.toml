@@ -5,11 +5,9 @@ show_hidden = true
 
 [opener]
 pager = [
-  { run = "bat --paging=always -- %s", block = true, desc = "Page with bat", for = "unix" },
+  { run = "bat --paging=always -- %s", block = true, desc = "Page with bat" },
 ]
-glow = [
-  { run = "glow -p %s", block = true, desc = "Open markdown with glow", for = "unix" },
-]
+glow = [{ run = "glow -p %s", block = true, desc = "Open markdown with glow" }]
 
 [open]
 # first matching rule wins, so url rules must come before broader mime rules
@@ -17,6 +15,7 @@ prepend_rules = [
   { url = "*.md", use = [
     "glow",
     "edit",
+    "pager",
     "reveal",
   ] },
   { mime = "text/*", use = [
